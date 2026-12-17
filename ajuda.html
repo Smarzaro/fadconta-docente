@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<title>Ajuda · Módulo docente · FadConta</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="ajuda">
+<main class="guia">
+<h1>Como usar o módulo docente</h1>
+<p>O módulo docente lê o seu FAD, calcula os pontos pelo Anexo V da Resolução CONSU 03/2023
+  (RAPPAD), deixa você corrigir e completar os itens e gera o <strong>requerimento</strong> e o
+  <strong>relatório de autoavaliação</strong> em PDF para anexar ao processo no SEI. Se quiser,
+  você também salva um arquivo com as suas decisões para a comissão adiantar a avaliação.</p>
+
+<nav class="sumario" aria-label="Sumário">
+  <ol>
+    <li><a href="#privacidade">Onde ficam os seus dados</a></li>
+    <li><a href="#roteiro">Roteiro, do FAD ao SEI</a></li>
+    <li><a href="#salvar-fad">Como salvar o FAD</a></li>
+    <li><a href="#abrir">Abrir, continuar e trocar de computador</a></li>
+    <li><a href="#painel">Pontuação, pré-requisitos, pendências e avisos</a></li>
+    <li><a href="#semestres">Semestres letivos</a></li>
+    <li><a href="#intersticio">Interstício, art. 89 e afastamentos</a></li>
+    <li><a href="#itens">A lista de itens</a></li>
+    <li><a href="#editar-item">O que cada campo do item representa</a></li>
+    <li><a href="#incluir">Incluir item que não está no FAD</a></li>
+    <li><a href="#sei">Número do documento no SEI</a></li>
+    <li><a href="#comissao">Arquivo para a comissão</a></li>
+    <li><a href="#comentarios">Comentários para a comissão</a></li>
+    <li><a href="#resolucao">Consultar a resolução</a></li>
+    <li><a href="#relatorio">Relatório para o SEI (PDF)</a></li>
+    <li><a href="#problemas">Problemas comuns</a></li>
+    <li><a href="#glossario">Glossário</a></li>
+  </ol>
+</nav>
+
+<section id="privacidade">
+  <h2>1. Onde ficam os seus dados</h2>
+  <p>Tudo roda no seu navegador. O FAD, as suas decisões e o relatório <strong>não são
+    enviados a nenhum servidor</strong>. Tudo o que a página usa, inclusive o Python que roda nela, vem do próprio site.</p>
+  <p>O trabalho fica guardado neste navegador, neste computador. Ele se perde se você limpar os
+    dados de navegação do site ou usar uma janela anônima. Para ter uma cópia, use
+    <strong>Salvar arquivo para a comissão</strong> (veja a <a href="#comissao">seção 12</a>):
+    o mesmo arquivo serve para continuar depois.</p>
+</section>
+
+<section id="roteiro">
+  <h2>2. Roteiro, do FAD ao SEI</h2>
+  <ol>
+    <li>Salve o FAD do sistema da CPPD no computador (<a href="#salvar-fad">seção 3</a>).</li>
+    <li>Abra o FAD aqui e veja as <strong>pendências</strong> do painel “Antes do relatório”:
+      itens sem categoria, categorias a conferir e semestres letivos sem cadastro no FadConta
+      (estes, só a chefia do IEP resolve: <a href="#semestres">seção 6</a>).</li>
+    <li>Percorra os itens. Corrija o que o FAD traz errado, remova o que não deve contar e
+      inclua o que falta. Item que você não mexer conta com os pontos calculados.</li>
+    <li>Anexe os comprovantes ao processo no SEI e anote, em cada item, o número do documento
+      no SEI (<a href="#sei">seção 11</a>).</li>
+    <li>Gere o relatório em PDF (<a href="#relatorio">seção 15</a>) e anexe-o ao processo.</li>
+    <li>Salve o arquivo para a comissão e envie-o a ela. Ele já traz o FAD: é o único arquivo
+      de que a comissão precisa para abrir a avaliação (<a href="#comissao">seção 12</a>).</li>
+  </ol>
+</section>
+
+<section id="salvar-fad">
+  <h2>3. Como salvar o FAD</h2>
+  <ol>
+    <li>Abra o FAD na página da CPPD, como faria para imprimi-lo.</li>
+    <li>Com a página do FAD aberta, use <strong>Salvar como</strong> (Ctrl+S, ou ⌘+S no Mac).</li>
+    <li>No Chrome ou no Edge, em “Tipo”, escolha <strong>Página da Web, arquivo único
+      (.mhtml)</strong>. No Firefox, escolha <strong>Página da web completa</strong> (.htm).</li>
+    <li>Guarde o arquivo. É ele que você abre aqui e, se for o caso, envia à comissão.</li>
+  </ol>
+  <p class="atencao">Não use “Página da Web, somente HTML”: ela salva a página sem os itens.
+    Não abra o arquivo num editor nem o salve de novo: o trabalho e o arquivo da comissão
+    valem só para aquele arquivo, exatamente como foi salvo. Se você gerar o FAD de novo no
+    sistema da CPPD, comece de novo com o arquivo novo.</p>
+</section>
+
+<section id="abrir">
+  <h2>4. Abrir, continuar e trocar de computador</h2>
+  <dl>
+    <dt>Começar: o FAD</dt><dd>O arquivo salvo na <a href="#salvar-fad">seção 3</a>.</dd>
+    <dt>Ou continuar: o trabalho salvo</dt><dd>Um arquivo <code>.fadconta.json</code> que
+      você salvou aqui. Ele já traz o FAD: escolha só ele para continuar em outro computador ou
+      outro navegador. (Um arquivo salvo por uma versão anterior do módulo não traz o FAD;
+      nesse caso, escolha também o FAD.)</dd>
+    <dt>Ver o FAD</dt><dd>Mostra o FAD original. No item, <strong>Ver no FAD original</strong>
+      abre o FAD já na linha do item, destacada em amarelo.</dd>
+    <dt>Continuar de onde parei</dt><dd>Aparece quando há trabalho guardado neste navegador.
+      Cada mudança é guardada na hora; não há botão de salvar.</dd>
+    <dt>Descartar e começar de novo</dt><dd>Apaga o trabalho guardado neste navegador. Não
+      apaga arquivos que você salvou.</dd>
+    <dt>Fechar</dt><dd>Volta à tela inicial; o trabalho continua guardado.</dd>
+  </dl>
+</section>
+
+<section id="painel">
+  <h2>5. Pontuação, pré-requisitos, pendências e avisos</h2>
+  <dl>
+    <dt>Pontuação: FAD × Declarado</dt><dd>Por área, os pontos que o FAD (RADOC) traz e os que
+      você declara: o cálculo pelo Anexo V no período avaliado, com as suas decisões e
+      correções. O relatório leva os declarados.</dd>
+    <dt>Pontuação mínima</dt><dd>O mínimo da sua progressão ou promoção, pela tabela da
+      resolução.</dd>
+    <dt>Regra 80/20 (art. 80, §2º)</dt><dd>Se mais de 80% do mínimo vier de uma só área, as
+      demais áreas precisam somar ao menos 20% do mínimo.</dd>
+    <dt>Horas-aula (art. 80, II)</dt><dd>Horas-aula no período avaliado e o mínimo exigido (480
+      horas em 24 meses; mais, na proporção, se o interstício for maior). O art. 89 está na
+      <a href="#intersticio">seção 7</a>.</dd>
+    <dt>Teto do Anexo V</dt><dd>Algumas categorias têm limite total de pontos; o que passa do
+      limite não conta, e o painel mostra quanto.</dd>
+    <dt id="situacao">Situação da revisão</dt><dd>Quantos itens do FAD já têm decisão (a barra)
+      e quantos há em cada situação: sem decisão, confirmados, com pontuação ajustada, removidos,
+      incluídos por você, com dado corrigido, sem categoria, com categoria sugerida, com
+      comprovante obrigatório não informado, com comprovante no SEI, com comentário, com aviso.
+      Clique numa linha para ver só esses itens na lista (é o mesmo que escolher no filtro). O
+      botão <strong>Confirmar os N itens…</strong> confirma de uma vez os itens sem decisão cuja
+      categoria veio do mapeamento do FAD e cujo cálculo foi feito; os de categoria sugerida, sem
+      categoria ou sem cálculo ficam de fora, para você abrir. Use-o só depois de olhar esses
+      itens: a comissão vê que você os confirmou.</dd>
+    <dt>Antes do relatório</dt><dd>O que falta resolver. “ver os itens” mostra na lista os
+      itens daquela pendência. Você pode gerar o relatório com
+      pendências, mas a comissão vai encontrá-las.</dd>
+    <dt>Avisos</dt><dd>Observações sobre o FAD, como uma transição que o sistema não reconheceu
+      na tabela da resolução ou um mínimo diferente do previsto. Confira-os com a CPPD.</dd>
+  </dl>
+</section>
+
+<section id="semestres">
+  <h2>6. Semestres letivos</h2>
+  <p>Itens que só trazem o semestre (aulas, coordenação de disciplina…) precisam das datas do
+    semestre para calcular a parte que cai no período avaliado. Essas datas vêm do
+    <strong>calendário cadastrado e validado no FadConta</strong> pela chefia do IEP, inclusive as
+    interrupções (greves). Você não informa datas de semestres aqui. Em “Dados da avaliação”,
+    a página mostra até que semestre o calendário vai e quando foi atualizado.</p>
+  <p>Se o seu FAD tiver itens de um semestre que ainda não está no calendário (em geral, o
+    mais recente):</p>
+  <ol>
+    <li>a página mostra um aviso em vermelho no alto, e os itens afetados ficam marcados com
+      <strong>semestre sem cadastro</strong> (o filtro “Semestre sem cadastro” os mostra);</li>
+    <li><strong>entre em contato com a chefia do IEP</strong> e peça o cadastro do semestre;</li>
+    <li>enquanto isso, revise os itens e use <strong>Salvar arquivo para a comissão</strong> para
+      guardar as suas alterações. Os itens afetados contam, por enquanto, com os pontos do FAD;</li>
+    <li>o relatório fica bloqueado até o cadastro, porque os pontos desses itens ainda não
+      estão calculados;</li>
+    <li>depois que a chefia cadastrar o semestre e o módulo for atualizado (a data de
+      atualização do calendário muda), abra de novo o mesmo FAD com o arquivo salvo (ou use
+      “Continuar de onde parei”): os pontos são calculados com as datas validadas, e o
+      relatório pode ser gerado.</li>
+  </ol>
+</section>
+
+<section id="intersticio">
+  <h2>7. Interstício, art. 89 e afastamentos</h2>
+  <dl>
+    <dt>Interstício</dt><dd>Vem do FAD. Corrija só se o FAD estiver errado, com a
+      justificativa; a comissão confirma a correção. A correção vale para os pré-requisitos e o
+      requerimento; os pontos continuam calculados no período avaliado do FAD.
+      <strong>Voltar ao do FAD</strong> desfaz.</dd>
+    <dt>Cargo ou função do art. 89</dt><dd>Quem ocupou cargo de direção (CD), função
+      gratificada (FG), função de coordenação de curso (FUC) ou presidência de comissão
+      permanente pode deixar de cumprir integralmente o mínimo de horas-aula (art. 89). Não é
+      dispensa automática: declare o cargo ou a função, o período e o ato de designação, e a
+      comissão decide se acata. Até lá, o painel continua mostrando se as horas atingem o
+      mínimo.</dd>
+    <dt>Afastamentos e interrupções</dt><dd>Afastamento para capacitação, serviço em outro
+      órgão, licença para tratamento de saúde, interrupção do interstício (art. 92) ou outro,
+      com o início, o fim e uma observação. Eles aparecem no relatório para a comissão
+      considerar.</dd>
+  </dl>
+</section>
+
+<section id="itens">
+  <h2>8. A lista de itens</h2>
+  <p>Os itens aparecem por área e, dentro dela, por subseção do FAD (Aulas Lecionadas,
+    Orientações, Bancas…), na ordem do FAD. O título da subseção traz quantos itens ela tem e a
+    soma dos pontos do FAD e declarados; “confirmar os N sem decisão” confirma de uma vez os itens
+    da subseção que podem ser confirmados sem abrir (como o botão da
+    <a href="#situacao">situação da revisão</a>). Em cada linha:</p>
+  <dl>
+    <dt>Código (ENS-07, PES-23…)</dt><dd>O código do item no módulo e no relatório. Embaixo,
+      o número do item no FAD (“FAD nº 2”), que recomeça em cada subárea.</dd>
+    <dt>Título e selos</dt><dd>O primeiro selo é a categoria do Anexo V, com o código e o
+      nome: azul quando o sistema a escolheu pelo FAD ou você a escolheu, amarelo com
+      “sugerida” quando o sistema teve dúvida (confira), vermelho quando falta; com contorno e
+      “trocada” quando você trocou a categoria que o sistema tinha dado. Passe o mouse
+      para ver o nome inteiro. “confirmado”, “ajustado”, “removido”: a sua decisão. “corrigido”: você corrigiu data, horas,
+      período, semestre ou quantidade. “SEI …”: o número do comprovante.</dd>
+    <dt>Linha de detalhes</dt><dd>Subárea do FAD, semestre ou datas, horas, papel
+      (coordenador, membro, orientador…) e situação no período.</dd>
+    <dt>Situação</dt><dd><em>dentro do período</em>, <em>fora do período</em>,
+      <em>parcialmente no período</em> (conta só a parte de dentro) ou <em>sem dados para o
+      período</em> (falta data ou semestre; não conta até resolver).</dd>
+    <dt>FAD · Anexo V · Declarado</dt><dd>Pontos que o FAD traz, pontos calculados pelo Anexo V
+      no período avaliado e pontos que você declara (o cálculo, ou o seu ajuste, ou zero se
+      removido).</dd>
+    <dt>✓ Confirmar</dt><dd>Em item sem decisão e com categoria: confirma o item sem abri-lo. Use quando os dados e a categoria estão certos.</dd>
+    <dt>Avisos do item</dt><dd>Em amarelo: diferença com o RADOC, semestre sem datas, ato sem
+      término, registro repetido e outros.</dd>
+  </dl>
+  <p><strong>Buscar</strong> procura no código, no texto, na categoria, no número do comprovante no SEI e no
+    comentário. O filtro mostra só os itens de uma situação, as mesmas da
+    <a href="#situacao">situação da revisão</a>. A <strong>ordem</strong> vale dentro de cada
+    subseção: a do FAD, ou pela data, da mais antiga ou da mais recente. A data é a que você
+    corrigiu, se corrigiu; senão, a do FAD, a que você informou ou o início do semestre. Itens
+    sem data ficam no fim. A ordem escolhida fica guardada neste navegador.</p>
+</section>
+
+<section id="editar-item">
+  <h2>9. O que cada campo do item representa</h2>
+  <p>Clique num item para abrir os campos, num quadro azul logo abaixo dele; a linha do item fica
+    presa no alto da tela enquanto você rola os campos. As seções de correção (carga horária,
+    período) e o comentário ficam recolhidos até você clicar no título ou preenchê-los.
+    Preencha só o que muda: <strong>cada alteração é salva sozinha</strong>, ao sair do campo ou
+    ao escolher uma opção (o comentário, logo depois de parar de digitar), e o editor mostra
+    “Salvo às …”. Correção de período ou de carga horária, ajuste e remoção só são salvos
+    completos, com a justificativa ou o motivo; até lá, o editor diz em amarelo o que falta, e
+    continua valendo o que estava salvo. Se algo não for aceito, a mensagem aparece em
+    vermelho. <strong>Próximo sem decisão</strong> fecha o item e abre o seguinte ainda sem
+    decisão (na lista, no filtro e na ordem atuais). <strong>Desfazer tudo neste item</strong>
+    volta o item ao que o FAD traz.</p>
+  <dl>
+    <dt>Texto do FAD</dt><dd>O texto completo do item, como está no FAD.</dd>
+    <dt>Cálculo</dt><dd>Como os pontos foram calculados: categoria, valor, quantidade ou horas,
+      fração do tempo dentro do período e resultado.</dd>
+    <dt id="decisao">Pontuação do item</dt><dd>
+      <em>Sem decisão</em> e <em>Confirmar</em> contam os mesmos pontos, os
+      calculados. A diferença é o que a comissão vê: o confirmado diz que você conferiu os dados
+      e a categoria; o sem decisão fica na lista “sem decisão”, como algo que você ainda não viu.
+      Ao corrigir algum dado (categoria, data, horas, período, semestre ou quantidade), o item
+      fica confirmado ao salvar, e “Sem decisão” fica indisponível: corrigir já é confirmar. Para voltar ao FAD, use <strong>Desfazer tudo neste item</strong>.
+      <em>Ajustar pontos</em>: você informa os pontos e o motivo; em categoria “até X”, o
+      máximo aparece no campo. <em>Remover</em>: não conta; o motivo é obrigatório e o
+      item aparece riscado no relatório. Os campos de pontos e de motivo só aparecem quando a
+      opção pede.</dd>
+    <dt id="categoria">Categoria do Anexo V</dt><dd>A categoria em que o item conta; o campo já
+      vem com ela. Para trocar, apague o texto e digite no campo uma ou mais palavras do nome,
+      do código ou da área, em qualquer ordem e com ou sem acento (por exemplo <em>banca
+      mestrado</em>, <em>orientacao</em>, <em>PES.II.8</em>): a lista mostra só as categorias
+      que têm todas elas, com o texto inteiro, por área. Clique numa delas, ou escolha com as
+      setas e Enter; Esc fecha a lista. A seta ▾ no fim do campo abre a lista completa, para
+      percorrer todas as categorias. Só valem as categorias da lista. Para voltar à do sistema,
+      apague o texto do campo. Troque só se a
+      categoria estiver errada; abrir o item sem trocar não muda nada. O selo ao lado do nome do
+      campo diz como ela foi escolhida: <em>automática</em> (pelo mapeamento do FAD),
+      <em>sugerida</em> (o sistema teve dúvida) ou <em>escolhida por você</em>. Quando você
+      troca a categoria que o sistema tinha dado, a troca fica registrada: o editor mostra, num
+      quadro amarelo, a categoria do sistema, e o relatório para o SEI e o arquivo da comissão
+      trazem “trocada pelo docente: anterior → nova”. A justificativa não é obrigatória, mas,
+      se a troca não for óbvia, explique-a no comentário para a comissão.</dd>
+    <dt>Comprovante: nº do documento no SEI</dt><dd>Opcional, se houver comprovante. Veja a
+      <a href="#sei">seção 11</a>.</dd>
+    <dt id="data">Data (o FAD não traz)</dt><dd>Só em itens que o FAD lista sem data e cuja
+      categoria conta por uma data (banca, evento, publicação…): a data de realização,
+      conclusão ou publicação. Não pode ser futura.</dd>
+    <dt id="horas">Carga horária</dt><dd>Só em itens de aulas: as horas corretas, quando as do
+      FAD estão erradas, e o motivo. Valem nos pontos e no mínimo de horas-aula.</dd>
+    <dt id="correcao">Corrigir período, semestre ou quantidade</dt><dd>Quando o FAD traz o
+      início, o fim, o semestre ou a quantidade errados (por exemplo, uma comissão de que você
+      saiu antes do fim). Informe as datas <em>ou</em> o semestre, não os dois; o fim precisa
+      do início. Se o FAD não traz a data final, o início do FAD já vem no campo: basta informar o
+      fim. Deixe em branco o que não muda e explique por que o FAD está errado.</dd>
+  </dl>
+</section>
+
+<section id="incluir">
+  <h2>10. Incluir item que não está no FAD</h2>
+  <dl>
+    <dt>Categoria do Anexo V</dt><dd>Obrigatória. Define o valor e a regra do cálculo.
+      Digite parte do nome ou do código, ou abra a lista pela seta ▾, e escolha uma categoria,
+      como no item do FAD.</dd>
+    <dt>Descrição</dt><dd>O que foi feito, como apareceria no FAD.</dd>
+    <dt>Início e fim, ou semestre</dt><dd>As datas da atividade, ou o semestre letivo
+      (2025/1), conforme a categoria.</dd>
+    <dt>Horas</dt><dd>Para aulas e categorias que contam por hora.</dd>
+    <dt>Quantidade</dt><dd>Quantas unidades da categoria (padrão 1).</dd>
+    <dt>Pontos</dt><dd>Só em categoria “até X”, em que a pontuação é atribuída dentro de um
+      limite. Nas demais, os pontos são calculados.</dd>
+    <dt>Por que não está no FAD</dt><dd>Obrigatório.</dd>
+  </dl>
+  <p>Para corrigir ou excluir um item incluído, clique nele na lista.</p>
+</section>
+
+<section id="sei">
+  <h2>11. Comprovante no SEI</h2>
+  <p>Os itens do FAD não têm número no SEI. O que pode ter número é o comprovante: os
+    comprovantes não são anexados aqui; você os inclui no processo do SEI, e cada um recebe um
+    número de documento. Anote esse número nos itens que ele comprova. É opcional, exceto nas
+    categorias em que a resolução exige comprovante (o item mostra “exige comprovante”, e o
+    filtro “Comprovante obrigatório não informado” os lista). O relatório traz o
+    número em cada item, na coluna “Doc. SEI”, para a comissão achar o comprovante. Um mesmo
+    documento pode comprovar vários itens.</p>
+</section>
+
+<section id="comissao">
+  <h2>12. Arquivo para a comissão</h2>
+  <p><strong>Salvar arquivo para a comissão</strong> baixa um arquivo
+    <code>.fadconta.json</code> com <strong>tudo o que a comissão precisa</strong>: o seu FAD,
+    as suas decisões e correções (só o que difere do FAD), os números do SEI e os seus
+    comentários. Os pontos não vão no arquivo: a comissão recalcula tudo.</p>
+  <ul>
+    <li>Envie à comissão <strong>só esse arquivo</strong>, pelo meio que ela indicar. Não é
+      preciso mandar o FAD à parte: os membros da comissão em geral não conseguem gerar o seu
+      FAD no sistema da CPPD, e por isso ele vai dentro do arquivo.</li>
+    <li>A comissão importa o arquivo no FadConta: a avaliação é aberta com o seu FAD, e as suas
+      decisões entram como se você tivesse revisado lá.</li>
+    <li>O arquivo tem os seus dados pessoais e os do FAD. Envie-o só à comissão.</li>
+    <li>O mesmo arquivo serve para você continuar o trabalho depois (<a href="#abrir">seção
+      4</a>).</li>
+  </ul>
+</section>
+
+<section id="comentarios">
+  <h2>13. Comentários para a comissão</h2>
+  <p>Comentários são opcionais e servem para explicar à comissão o que os campos não dizem.
+    Eles vão no arquivo para a comissão e aparecem no FadConta, em seu nome. Não entram no
+    relatório do SEI.</p>
+  <dl>
+    <dt>Comentário do item</dt><dd>No fim do item, em <strong>Comentário para a
+      comissão</strong>. Por exemplo: onde está o comprovante, por que a atividade cabe naquela
+      categoria. O item fica com o selo <strong>comentário</strong>, e o filtro “Com
+      comentário” mostra todos.</dd>
+    <dt>Comentário geral</dt><dd>Acima da lista de itens. Para o que vale para a avaliação
+      como um todo. Clique em <strong>Guardar o comentário</strong>.</dd>
+  </dl>
+  <p>Para justificar um ajuste, uma remoção ou uma correção, use o campo de justificativa
+    próprio: ele é obrigatório nesses casos e é o que vai para o relatório.</p>
+</section>
+
+<section id="resolucao">
+  <h2>14. Consultar a resolução</h2>
+  <p>O botão <strong>Resolução (PDF)</strong>, no alto da página, abre numa nova aba a
+    Resolução CONSU 03/2023 compilada, a mesma publicada pela UFV. No item, <strong>ver na
+    resolução</strong> abre o PDF já na página do subitem do Anexo V da categoria do item. O
+    PDF fica guardado com o módulo e abre também sem internet, depois da primeira visita.</p>
+</section>
+
+<section id="relatorio">
+  <h2>15. Relatório para o SEI (PDF)</h2>
+  <p>O relatório reúne o requerimento e o relatório de autoavaliação: dados da avaliação,
+    pontuação por área (FAD e declarada, com todos os itens), pré-requisitos, afastamentos, os
+    itens que mudam a pontuação ou que você alterou, a conta dos pontos do FAD aos declarados
+    e a declaração. Se houver pendências, a página avisa
+    antes de gerar. Com semestre letivo sem cadastro no FadConta, o relatório fica bloqueado
+    até o cadastro (<a href="#semestres">seção 6</a>).</p>
+  <dl>
+    <dt>Quais itens aparecem</dt><dd>Todo item cujos pontos declarados diferem dos do FAD
+      (inclusive os que o próprio cálculo pelo Anexo V muda, como os fora do período avaliado,
+      com o motivo na descrição) e todo item que você alterou: incluídos, removidos (riscados),
+      com pontuação ajustada, com categoria trocada, com data, horas, período, semestre ou
+      quantidade corrigidos, ou com comprovante no SEI indicado. Os demais contam no FAD e na
+      declaração os mesmos pontos e não se repetem; o relatório diz quantos são.</dd>
+    <dt>Dos pontos do FAD aos declarados</dt><dd>A coluna <em>Diferença</em> de cada item é o
+      declarado menos o do FAD. A tabela final soma, por área, os pontos do FAD e as
+      diferenças dos itens listados (menos o que passa do teto do Anexo V, se houver) e chega
+      aos pontos declarados. Assim a comissão confere a conta só com o relatório e o FAD.</dd>
+    <dt>Comprovante</dt><dd>Quando você informou o número do documento no SEI, ele aparece no
+      fim da descrição do item: “Comprovante: documento SEI nº …”.</dd>
+    <dt>Salvar como PDF</dt><dd><strong>Relatório para o SEI (PDF)</strong> mostra o relatório;
+      em <strong>Imprimir / salvar PDF</strong>, escolha “Salvar como PDF” e desmarque
+      “Cabeçalhos e rodapés” (a numeração das páginas já vem no relatório). A numeração
+      aparece no Chrome e no Edge.</dd>
+  </dl>
+</section>
+
+<section id="problemas">
+  <h2>16. Problemas comuns</h2>
+  <dl>
+    <dt>“Não consegui carregar o Python”</dt><dd>Na primeira visita, a página precisa de
+      internet. Recarregue. Aberta direto do disco (endereço começando por <code>file://</code>),
+      ela não funciona: use o endereço publicado.</dd>
+    <dt>O FAD não abre ou vem sem itens</dt><dd>Salve de novo como “arquivo único (.mhtml)” ou
+      “Página da web completa” (<a href="#salvar-fad">seção 3</a>).</dd>
+    <dt>“O pacote foi feito para outro FAD”</dt><dd>O trabalho salvo é de outro arquivo do FAD.
+      Use o arquivo exato com que você começou.</dd>
+    <dt>Os pontos de um item ficaram em zero</dt><dd>Veja a situação e os avisos do item: em
+      geral a atividade está fora do período avaliado, ou falta uma data que o FAD não traz.</dd>
+    <dt>Os botões do relatório estão desativados</dt><dd>Há semestre letivo sem cadastro no
+      FadConta (<a href="#semestres">seção 6</a>). Peça o cadastro à chefia do IEP e salve o
+      arquivo de alterações para continuar depois.</dd>
+    <dt>Sem internet</dt><dd>Depois da primeira visita pelo endereço publicado, a página funciona
+      sem internet, inclusive o relatório.</dd>
+  </dl>
+</section>
+
+<section id="glossario">
+  <h2>17. Glossário</h2>
+  <dl>
+    <dt>FAD / RADOC</dt><dd>O formulário de avaliação de desempenho emitido pelo sistema da
+      CPPD, com os itens e os pontos do RADOC.</dd>
+    <dt>Anexo V</dt><dd>A tabela de pontuação da Resolução CONSU 03/2023.</dd>
+    <dt>Interstício</dt><dd>O período exigido entre uma progressão ou promoção e a seguinte.</dd>
+    <dt>Período avaliado</dt><dd>Do início do interstício até a emissão do FAD; os pontos são
+      calculados nele.</dd>
+    <dt>Categoria “até X”</dt><dd>Categoria em que a pontuação é atribuída até um limite, e não
+      por valor fixo.</dd>
+    <dt>Comissão</dt><dd>A comissão de assessoramento que avalia o processo.</dd>
+  </dl>
+</section>
+</main>
+</body>
+</html>

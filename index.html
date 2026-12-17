@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nada sai deste computador: só se baixam o Python (Pyodide) e as bibliotecas do PDF. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-src 'self' blob:; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Módulo docente · FadConta</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <img src="logo-ufv-crp.png" alt="Universidade Federal de Viçosa, Campus Rio Paranaíba">
+    <span class="divisor"></span>
+    <strong>FadConta</strong> <span>Módulo docente</span>
+  </div>
+  <div class="topo-direita">
+    <div id="status" class="status" role="status">Carregando o Python…</div>
+    <a class="botao-ajuda" id="linkResolucao" href="resolucao-consu-03-2023.pdf" target="_blank" rel="noopener" title="Resolução CONSU 03/2023, compilada (PDF, abre numa nova aba)">Resolução (PDF)</a>
+    <a class="botao-ajuda" href="ajuda.html" data-ajuda>Ajuda</a>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="cartao">
+  <h1>Revise o seu FAD e gere o relatório para o SEI</h1>
+  <p>Tudo roda neste navegador: o FAD não é enviado a nenhum servidor. O módulo lê o FAD,
+    calcula os pontos pelo Anexo V da Resolução CONSU 03/2023, permite corrigir e completar
+    os itens e gera o requerimento e o relatório de autoavaliação em PDF.</p>
+  <p>Ao final, salve o arquivo <code>.fadconta.json</code> e envie-o à comissão. Ele leva o
+    seu FAD, as suas decisões e os seus comentários: é tudo de que a comissão precisa para
+    abrir a avaliação no FadConta, a partir do que você já revisou.</p>
+
+  <div class="passos-fad">
+    <h2>Antes de começar: salve o FAD</h2>
+    <ol>
+      <li>Abra o FAD na página da CPPD.</li>
+      <li>Use <strong>Salvar como</strong> (Ctrl+S) e escolha <strong>Página da Web, arquivo
+        único (.mhtml)</strong> no Chrome ou no Edge, ou <strong>Página da web completa</strong>
+        no Firefox. “Somente HTML” não serve: salva a página sem os itens.</li>
+      <li>Abra aqui o arquivo salvo, sem editá-lo.</li>
+    </ol>
+    <p class="nota">Veja o roteiro completo, do FAD ao SEI, na <a href="ajuda.html#roteiro" data-ajuda>ajuda</a>.
+      O que é o FadConta e quem o fez: <a href="sobre.html" data-consulta="Sobre o FadConta">sobre</a>.</p>
+  </div>
+
+  <div id="retomar" class="retomar" hidden>
+    <p>Há um trabalho em andamento neste navegador: <strong id="retomarNome"></strong>
+      <span id="retomarData" class="nota"></span>.</p>
+    <button id="btnRetomar" type="button">Continuar de onde parei</button>
+    <button id="btnDescartar" type="button" class="secundario">Descartar e começar de novo</button>
+  </div>
+
+  <div class="abrir">
+    <label for="arqFad">Começar: o FAD (arquivo <code>.mhtml</code> ou <code>.htm</code> salvo do sistema da CPPD)</label>
+    <input type="file" id="arqFad" accept=".mhtml,.mht,.htm,.html" disabled>
+    <label for="arqPacote">Ou continuar: o trabalho salvo antes (<code>.fadconta.json</code>), que já traz o FAD</label>
+    <input type="file" id="arqPacote" accept=".json,application/json" disabled>
+    <button id="btnAbrir" type="button" disabled>Abrir</button>
+    <p id="erroAbrir" class="erro" role="alert"></p>
+  </div>
+  <p class="nota">O trabalho salvo vale só para o FAD com que foi feito, e o leva dentro. Se
+    gerar o FAD de novo no sistema da CPPD, recomece.</p>
+</section>
+
+<section id="trabalho" hidden>
+  <div class="cartao cabecalho">
+    <div>
+      <h1 id="nomeDocente"></h1>
+      <p id="dadosDocente" class="nota"></p>
+    </div>
+    <div class="acoes">
+      <button id="btnSalvar" type="button">Salvar arquivo para a comissão</button>
+      <button id="btnRelatorio" type="button">Relatório para o SEI (PDF)</button>
+      <button id="btnVerFad" type="button" class="secundario">Ver o FAD</button>
+      <button id="btnFechar" type="button" class="secundario">Fechar</button>
+      <a class="ajuda" href="ajuda.html#comissao" title="Ajuda: salvar e gerar o relatório" aria-label="Ajuda: salvar e gerar o relatório">?</a>
+    </div>
+  </div>
+
+  <div id="alertaCalendario" class="cartao alerta" role="alert" hidden></div>
+
+  <div class="grade">
+    <aside>
+      <div class="cartao">
+        <h2>Pontuação <a class="ajuda" href="ajuda.html#painel" title="Ajuda: pontuação e pré-requisitos" aria-label="Ajuda: pontuação e pré-requisitos">?</a></h2>
+        <table class="tabela" id="tabPainel"></table>
+        <div id="requisitos"></div>
+      </div>
+      <div class="cartao" id="cartaoSituacao">
+        <h2>Situação da revisão <a class="ajuda" href="ajuda.html#situacao" title="Ajuda: situação da revisão" aria-label="Ajuda: situação da revisão">?</a></h2>
+        <div id="situacao"></div>
+      </div>
+      <div class="cartao" id="cartaoPendencias">
+        <h2>Antes do relatório <a class="ajuda" href="ajuda.html#painel" title="Ajuda: pendências" aria-label="Ajuda: pendências">?</a></h2>
+        <ul id="pendencias"></ul>
+      </div>
+      <div class="cartao" id="cartaoAvisos">
+        <h2>Avisos</h2>
+        <ul id="avisos"></ul>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <details class="cartao" id="dadosAvaliacao">
+        <summary><h2>Dados da avaliação</h2> <a class="ajuda" href="ajuda.html#semestres" title="Ajuda: dados da avaliação" aria-label="Ajuda: dados da avaliação">?</a></summary>
+        <div id="semestres"></div>
+        <form id="formIntersticio" class="bloco">
+          <h3>Interstício <a class="ajuda" href="ajuda.html#intersticio" title="Ajuda: interstício" aria-label="Ajuda: interstício">?</a></h3>
+          <p class="nota" id="notaIntersticio"></p>
+          <div class="linha-campos">
+            <label>Início <input type="date" name="inicio"></label>
+            <label>Fim <input type="date" name="fim"></label>
+          </div>
+          <label>Justificativa da correção <textarea name="justificativa" rows="2"></textarea></label>
+          <button type="submit">Corrigir o interstício</button>
+          <button type="button" class="secundario" data-acao="desfazer">Voltar ao do FAD</button>
+          <p class="erro" role="alert"></p>
+        </form>
+        <form id="formDispensa" class="bloco">
+          <h3>Cargo ou função do art. 89 <a class="ajuda" href="ajuda.html#intersticio" title="Ajuda: art. 89" aria-label="Ajuda: art. 89">?</a></h3>
+          <p class="nota">Só para quem ocupou cargo de direção (CD), função gratificada (FG), função de coordenação de curso (FUC) ou presidência de comissão permanente. Não é dispensa automática: a comissão decide.</p>
+          <label>Cargo ou função, período e ato de designação <textarea name="justificativa" rows="2"></textarea></label>
+          <button type="submit">Declarar</button>
+          <button type="button" class="secundario" data-acao="desfazer">Retirar a declaração</button>
+          <p class="erro" role="alert"></p>
+        </form>
+        <form id="formAfastamento" class="bloco">
+          <h3>Afastamentos e interrupções <a class="ajuda" href="ajuda.html#intersticio" title="Ajuda: afastamentos" aria-label="Ajuda: afastamentos">?</a></h3>
+          <ul id="listaAfastamentos"></ul>
+          <div class="linha-campos">
+            <label>Tipo <select name="tipo"></select></label>
+            <label>Início <input type="date" name="inicio"></label>
+            <label>Fim <input type="date" name="fim"></label>
+          </div>
+          <label>Observação <input type="text" name="observacao"></label>
+          <button type="submit">Acrescentar</button>
+          <p class="erro" role="alert"></p>
+        </form>
+      </details>
+
+      <details class="cartao" id="cartaoComentario">
+        <summary><h2>Comentário geral para a comissão</h2> <span class="selo comentario" id="seloComentario" hidden>preenchido</span> <a class="ajuda" href="ajuda.html#comentarios" title="Ajuda: comentários" aria-label="Ajuda: comentários">?</a></summary>
+      <form id="formComentario">
+        <p class="nota">Opcional. Vai no arquivo para a comissão, junto com os comentários dos itens.</p>
+        <textarea name="comentario" rows="3" maxlength="4000" placeholder="Algo sobre a avaliação como um todo que a comissão deva saber"></textarea>
+        <button type="submit">Guardar o comentário</button>
+        <p class="erro" role="alert"></p>
+      </form>
+      </details>
+
+      <div class="cartao" id="cartaoItens">
+        <div class="titulo-itens">
+          <h2>Itens <a class="ajuda" href="ajuda.html#itens" title="Ajuda: a lista de itens" aria-label="Ajuda: a lista de itens">?</a></h2>
+          <button id="btnIncluir" type="button" class="secundario">+ Incluir item que não está no FAD</button>
+          <div class="filtros">
+            <input type="search" id="busca" placeholder="Buscar" aria-label="Buscar nos itens">
+            <select id="filtro" aria-label="Mostrar"><option value="">Todos</option></select>
+            <select id="ordem" aria-label="Ordem dos itens em cada subseção" title="Ordem dos itens em cada subseção">
+              <option value="fad">Ordem do FAD</option>
+              <option value="antiga">Mais antigos primeiro</option>
+              <option value="recente">Mais recentes primeiro</option>
+            </select>
+          </div>
+        </div>
+        <p class="nota">Item certo? Clique em <strong>✓ Confirmar</strong> na linha dele. Para
+          corrigir, ajustar ou remover, clique no item. Item sem decisão conta com os pontos
+          calculados. Falta alguma atividade? Use <strong>Incluir item que não está no FAD</strong>,
+          acima. As aulas do semestre em curso quando o FAD foi emitido ainda não constam nos
+          sistemas da UFV: inclua uma disciplina por vez, com o semestre e as horas.</p>
+        <div id="novoItem"></div>
+        <div id="itens"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="dialogoAjuda" aria-label="Ajuda">
+  <div class="dialogo-topo">
+    <p><strong id="tituloConsulta">Ajuda</strong> · o seu trabalho continua aberto atrás desta janela.</p>
+    <a id="ajudaNovaAba" href="ajuda.html" target="_blank" rel="noopener">abrir numa nova aba</a>
+    <button id="btnFecharAjuda" type="button" class="secundario">Fechar</button>
+  </div>
+  <iframe id="quadroAjuda" title="Ajuda do módulo docente"></iframe>
+</dialog>
+
+
+<dialog id="dialogoFad" aria-label="FAD original">
+  <div class="dialogo-topo">
+    <p><strong>FAD original</strong> · o item escolhido aparece destacado em amarelo.</p>
+    <button id="btnFecharFad" type="button" class="secundario">Fechar</button>
+  </div>
+  <iframe id="quadroFad" title="FAD original" sandbox="allow-same-origin"></iframe>
+</dialog>
+
+<dialog id="dialogoB">
+  <div class="dialogo-topo">
+    <p>Na janela de impressão, escolha <strong>Salvar como PDF</strong> e desmarque
+      <strong>Cabeçalhos e rodapés</strong> (a numeração das páginas já vem no relatório).</p>
+    <button id="btnImprimir" type="button">Imprimir / salvar PDF</button>
+    <button id="btnFecharB" type="button" class="secundario">Fechar</button>
+  </div>
+  <iframe id="quadroB" title="Relatório para imprimir"></iframe>
+</dialog>
+</main>
+
+<footer class="rodape">FadConta, módulo docente · <span id="versao"></span> ·
+  Resolução CONSU 03/2023 (RAPPAD) · desenvolvido por Rodrigo Smarzaro (IEP, UFV Campus
+  Rio Paranaíba) · <a href="sobre.html" data-consulta="Sobre o FadConta">Sobre o FadConta</a></footer>
+
+<script src="pyodide/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
